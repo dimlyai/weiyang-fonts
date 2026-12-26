@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>未央字体 · Weiyang Fonts</title>
+<style>
+@font-face{font-family:Title;src:url("@@Title@@") format("woff2")}
+@font-face{font-family:Text;src:url("@@Text@@") format("woff2")}
+@font-face{font-family:Heng;src:url("@@Heng@@") format("woff2")}
+:root{--paper:#f8f5ed;--ink:#252b2b;--rule:#d4cec0;--rust:#973d29;--slate:#202d31;--gold:#f2d499}
+*{box-sizing:border-box}
+body{margin:0;background:#e4e2dc;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1140px;margin:auto;background:var(--paper)}
+article{container-type:inline-size}
+h1,h2,p{margin:0;font-weight:400}
+header,footer,.row,.controls,.caption{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header,footer{margin:0 5%;padding:21px 0;border-bottom:1px solid var(--rule)}
+header{font-size:14px;letter-spacing:.08em}
+h1{font-size:21px;letter-spacing:.11em}
+h1 span{font:22px Title;margin-left:12px;letter-spacing:.02em;color:var(--rust)}
+.sample,#live,#chars{font-synthesis:none;font-kerning:normal}
+.hero{padding:4.8cqw 4.5cqw 5.8cqw;text-align:center}
+.hero p:first-child{font:15.2cqw/1.12 Title;letter-spacing:.13em;text-indent:.13em}
+.hero p+p{font:4.5cqw/1.14 Title;color:var(--rust);letter-spacing:.016em;padding-top:1.1cqw}
+.night{background:var(--slate);color:#f7f4ed;padding:2.3cqw 5cqw 2.6cqw}
+.row{gap:1cqw;padding:1.32cqw 0}
+.row+.row{border-top:1px solid #ffefcc30}
+.row p:first-child{font:4.7cqw/1.3 Text;color:var(--gold)}
+.row p+p{font:2.57cqw/1.4 Heng;font-feature-settings:"palt" 1}
+.caption{padding:2cqw 5cqw;font-size:1.51cqw;letter-spacing:.045em;color:#5d605b;gap:1cqw;border-bottom:1px solid var(--rule)}
+section{padding:32px 5% 24px}
+h2{font-size:24px}
+.controls{flex-wrap:wrap;justify-content:flex-start;gap:16px;margin-top:20px}
+select,button,textarea{border:1px solid #b6afa1;background:transparent;border-radius:3px;color:var(--ink);padding:8px 12px;font:inherit}
+button,select,input,summary{cursor:pointer}
+input{vertical-align:middle;accent-color:var(--rust);max-width:34vw}
+textarea{display:block;width:100%;margin:16px 0;background:#fffdf9;min-height:80px;resize:vertical}
+#live,#chars{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+#live{padding:20px;background:#eeeade;min-height:110px}
+#live.dark{color:#f7f4ed;background:var(--slate)}
+#hint{margin-top:12px;font-size:15px;color:#515552}
+#hint.warn,a{color:var(--rust)}
+details{margin:16px 0}
+#chars{font-size:clamp(24px,3.4vw,40px);margin-top:16px}
+footer{border:0;border-top:1px solid var(--rule);font-size:14px;flex-wrap:wrap}
+footer details{margin:0}
+pre{max-width:min(980px,82vw);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){
+ header{padding:15px 0;font-size:11px}h1{font-size:16px}h1 span{font-size:17px;display:block;margin:0}
+ .caption{font-size:12px;flex-wrap:wrap;padding:14px 5%}.hero{padding-block:28px}
+ .row{align-items:baseline;flex-direction:column;padding:12px 0;gap:5px}
+ .row p:first-child{font-size:7.5cqw}.row p+p{font-size:4.25cqw}
+ .controls{gap:10px}
+}
+</style>
+<main>
+<article id="specimen">
+<header><h1>未央字体 <span>Weiyang Fonts</span></h1><span>首版试字　/　OFL 1.1</span></header>
+<div class="hero">
+<p class="sample">山河万里</p>
+<p class="sample" lang="en">Mountains &amp; Rivers</p>
+</div>
+<div class="night">
+<div class="row"><p class="sample">阵容预览</p><p class="sample">武将等级 Lv. 50　　武将体力 15/15</p></div>
+<div class="row"><p class="sample">开服公告</p><p class="sample">活动时间：角色创建后 1-7 日</p></div>
+<div class="row"><p class="sample">练兵所说明</p><p class="sample">武将体力全满时，可开启练兵。</p></div>
+</div>
+<div class="caption"><span>未央隶 04　标题与小字　·　29 个汉字</span><span>未央书黑 11　衡　·　112 个汉字</span></div>
+</article>
+<section>
+<h2>自由试排</h2>
+<div class="controls">
+<label>字体　<select id="face"><option value="Heng">未央书黑 · 衡</option><option value="Title">未央隶 · 标题</option><option value="Text">未央隶 · 小字</option></select></label>
+<label>字号　<input type="range" min="14" max="180" value="56" id="size"> <output id="px" for="size"></output></label>
+<button id="tone" type="button">换深色底</button>
+<button id="reset" type="button">恢复样文</button>
+</div>
+<textarea id="input" rows="2" spellcheck="false" aria-label="输入试排文字"></textarea>
+<div id="live"></div>
+<p id="hint" role="status"></p>
+<details><summary>查看当前字体的字符表</summary><p id="chars"></p></details>
+</section>
+<footer><a href="https://github.com/dimlyai/weiyang-fonts">GitHub · dimlyai/weiyang-fonts</a>
+<details><summary>SIL Open Font License 1.1</summary><pre lang="en">@@OFL@@</pre></details></footer>
+</main>
+<script>
+const maps=@@CHARSETS@@
+const examples={
+  Heng:[52,'各位主公，武将体力全满时，可开启练兵。\n活动时间：角色创建后 1-7 日'],
+  Title:[92,'风云再起\nChapter 01'],
+  Text:[62,'开服公告  07:00\n阵容预览  Lv. 50']
+}
+const el=id=>document.getElementById(id)
+const entry=el('input'), face=el('face'), size=el('size'), live=el('live')
+function show(){
+  const key=face.value, txt=entry.value
+  const missing=[...new Set([...txt].filter(c=>!maps[key].includes(c)&&!'\n\r\t'.includes(c)))]
+  live.style.fontFamily=el('chars').style.fontFamily=key
+  live.textContent=txt
+  live.style.fontSize=el('px').textContent=size.value+'px'
+  el('chars').textContent=maps[key].trim()
+  el('hint').classList.toggle('warn',missing.length>0)
+  el('hint').textContent=missing.length
+    ? '当前字体暂缺「'+missing.join('、')+'」，这些字符将由系统字体代替。'
+    : '本段文字均在当前字体的试字范围内。'
+}
+function reset(){
+  const [n,s]=examples[face.value]
+  entry.value=s
+  size.value=Math.min(n,Math.round(live.clientWidth/6))
+  show()
+}
+face.onchange=()=>Object.values(examples).some(([,s])=>s===entry.value)?reset():show()
+entry.oninput=size.oninput=show
+el('reset').onclick=reset
+el('tone').onclick=()=>{el('tone').textContent=live.classList.toggle('dark')?'换浅色底':'换深色底'}
+reset()
+</script>
+</html>
