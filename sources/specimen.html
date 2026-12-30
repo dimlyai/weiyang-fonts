@@ -7,6 +7,7 @@
 @font-face{font-family:Title;src:url("@@Title@@") format("woff2")}
 @font-face{font-family:Text;src:url("@@Text@@") format("woff2")}
 @font-face{font-family:Heng;src:url("@@Heng@@") format("woff2")}
+@font-face{font-family:Reading;src:url("@@Reading@@") format("woff2")}
 :root{--paper:#f8f5ed;--ink:#252b2b;--rule:#d4cec0;--rust:#973d29;--slate:#202d31;--gold:#f2d499}
 *{box-sizing:border-box}
 body{margin:0;background:#e4e2dc;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
@@ -55,7 +56,7 @@ pre{max-width:min(980px,82vw);white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 <main>
 <article id="specimen">
-<header><h1>未央字体 <span>Weiyang Fonts</span></h1><span>首版试字　/　OFL 1.1</span></header>
+<header><h1>未央字体 <span>Weiyang Fonts</span></h1><span>v0.2.0　/　OFL 1.1</span></header>
 <div class="hero">
 <p class="sample">山河万里</p>
 <p class="sample" lang="en">Mountains &amp; Rivers</p>
@@ -65,12 +66,12 @@ pre{max-width:min(980px,82vw);white-space:pre-wrap;overflow-wrap:anywhere}
 <div class="row"><p class="sample">开服公告</p><p class="sample">活动时间：角色创建后 1-7 日</p></div>
 <div class="row"><p class="sample">练兵所说明</p><p class="sample">武将体力全满时，可开启练兵。</p></div>
 </div>
-<div class="caption"><span>未央隶 04　标题与小字　·　29 个汉字</span><span>未央书黑 11　衡　·　112 个汉字</span></div>
+<div class="caption"><span>未央隶 04　标题与小字　·　29 个汉字</span><span>未央书黑　衡与阅读　·　8,235 个汉字</span></div>
 </article>
 <section>
 <h2>自由试排</h2>
 <div class="controls">
-<label>字体　<select id="face"><option value="Heng">未央书黑 · 衡</option><option value="Title">未央隶 · 标题</option><option value="Text">未央隶 · 小字</option></select></label>
+<label>字体　<select id="face"><option value="Heng">未央书黑 · 衡</option><option value="Reading">未央书黑 · 阅读</option><option value="Title">未央隶 · 标题</option><option value="Text">未央隶 · 小字</option></select></label>
 <label>字号　<input type="range" min="14" max="180" value="56" id="size"> <output id="px" for="size"></output></label>
 <button id="tone" type="button">换深色底</button>
 <button id="reset" type="button">恢复样文</button>
@@ -87,6 +88,7 @@ pre{max-width:min(980px,82vw);white-space:pre-wrap;overflow-wrap:anywhere}
 const maps=@@CHARSETS@@
 const examples={
   Heng:[52,'各位主公，武将体力全满时，可开启练兵。\n活动时间：角色创建后 1-7 日'],
+  Reading:[36,'山色入帘，雨过天晴。\n从一笔一画，读到千山万水。'],
   Title:[92,'风云再起\nChapter 01'],
   Text:[62,'开服公告  07:00\n阵容预览  Lv. 50']
 }

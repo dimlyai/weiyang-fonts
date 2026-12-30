@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Weiyang Shuhei";
+  src: url("./WeiyangShuhei-Heng.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Weiyang Shuhei Reading";
+  src: url("./WeiyangShuheiReading-Heng.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
