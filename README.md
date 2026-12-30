@@ -2,9 +2,9 @@
 
 未央隶用在标题和菜单，未央书黑用在界面正文。两套字都配有基础拉丁字母和数字，适合中英文混排。
 
-**v0.2.0 · 未央书黑 1.042** 收录 8,235 个汉字和 125 个其他编码字符。本版重绘了 72 个字，新增的 1,277 个汉字已合入主款和阅读款，仍在进行逐字审阅。未央隶 04 保持原样，收录 29 个汉字。
+**未央书黑 1.042** 收录 8,235 个汉字和 125 个其他编码字符。本版重绘了 72 个字，新增的 1,277 个汉字已合入主款和阅读款，仍在进行逐字审阅。未央隶 04 保持原样，收录 29 个汉字。
 
-[下载字体与源码](https://github.com/dimlyai/weiyang-fonts/releases/download/v0.2.0/Weiyang-Fonts.zip) · [下载离线试字页](https://github.com/dimlyai/weiyang-fonts/releases/download/v0.2.0/index.html) · [查看发行记录](https://github.com/dimlyai/weiyang-fonts/releases)
+[下载 Web 分片包](https://github.com/dimlyai/weiyang-fonts/releases/download/v0.2.1/Weiyang-Shuhei-Web-1.042.zip) · [下载完整字体与源码](https://github.com/dimlyai/weiyang-fonts/releases/download/v0.2.0/Weiyang-Fonts.zip) · [下载离线试字页](https://github.com/dimlyai/weiyang-fonts/releases/download/v0.2.0/index.html) · [查看发行记录](https://github.com/dimlyai/weiyang-fonts/releases)
 
 ![未央隶的山河万里与英文 Mountains and Rivers，下方是书黑正文和数字的界面示例](docs/specimen.png)
 
@@ -21,7 +21,29 @@
 
 未央隶的字形偏扁，燕尾只落在少数主笔上。未央书黑让短横稍提、底横放稳，钩画转弯处保留厚度。可以在试字页输入「山河万里」「三国天下」「武将体力 15/15」观察这些细节。
 
-## 使用
+## 网页按需加载
+
+[Web 分片包 v0.2.1](https://github.com/dimlyai/weiyang-fonts/releases/tag/v0.2.1) 沿用未央书黑 1.042 的字形。将解压后的 `weiyang/` 目录复制到静态资源目录，保留其中的 `woff2/` 目录。用以下代码替换原来引入完整字体的样式。
+
+```html
+<link rel="stylesheet" href="/weiyang/weiyang.css">
+<style>
+  body { font-family: "Weiyang Shuhei", "PingFang SC", "Microsoft YaHei", sans-serif; }
+</style>
+```
+
+浏览器按显示的字符加载对应分片，无需 JavaScript。两个家族共用 35 片。阅读款请引入 `reading.css`，使用 `"Weiyang Shuhei Reading"`。详见[缓存、CDN 和跨域配置](web/README.md)。
+
+| Chromium 冷启动样例 | 字体请求 | WOFF2 下载量 |
+| --- | ---: | ---: |
+| 完整主款 | 1 | 1,571 KiB |
+| 分片版 · 英文与数字 | 1 | 8.5 KiB |
+| 分片版 · 导航与账号界面 | 2 | 109 KiB |
+| 分片版 · 短篇正文 | 3 | 163 KiB |
+
+上表按[测试样文](sources/test_web.py)统计字体文件大小，不含 CSS 和 HTTP 头。每个 CSS 原始大小约 62 KiB，建议开启 Brotli 或 gzip 压缩。实际请求取决于页面用字。全字表会触发全部 35 片，合计约 1.83 MiB，展示整套字形时可使用单文件版。
+
+## 完整字体与离线试排
 
 解压后用浏览器打开 `index.html` 即可离线试排。切换字体会更新字符表。遇到未收录的字，页面会列出缺字并使用系统字体补齐。
 
@@ -54,6 +76,14 @@ python sources/build.py --zip
 ```
 
 构建脚本会生成字体和字符表，核对两种格式中的轮廓、字宽、字符映射和授权信息，再生成独立试字页。带上 `--zip` 会额外生成 `dist/Weiyang-Fonts.zip`。
+
+### 单独构建 Web 分片
+
+在仓库根目录运行 `python sources/web.py`，可从现有 TTF 重建 `web/` 和 `dist/Weiyang-Shuhei-Web-1.042.zip`。脚本验证两款的字形和排版数据相同，检查各分片的轮廓、字宽、授权信息与 CSS 编码范围。构建时无需联网。
+
+[分片字表](sources/web-sets.txt) 每行对应一组汉字。前两组优先覆盖网站导航、表单等界面用语和常用正文。其余分组参考 [jieba 0.42.1](https://pypi.org/project/jieba/0.42.1/) 词典中各词的频次，按词内用字累计后分组，组内按 Unicode 排序。英文、数字和标点自动归入基础片。若为某个站点调整分组，请确保每个汉字只出现一次。
+
+可选浏览器测试需要 Playwright 和 Chromium。安装后运行 `python sources/test_web.py`，即可验证压缩包的动态加载、字符覆盖及分片与完整字体的渲染一致性。
 
 欢迎通过 [Issues](https://github.com/dimlyai/weiyang-fonts/issues) 提交缺字或笔画反馈。请附上字体款式、要观察的字和使用字号。
 
